@@ -35,10 +35,12 @@
     return best;
   }
 
+  var firedCount = 0, countEl = document.getElementById("fire-count"), shown = -1;
+
   function fire(i, gen) {
     var n = nodes[i];
     if (n.refractory > 0) return;
-    n.glow = 1; n.refractory = 60;
+    n.glow = 1; n.refractory = 60; firedCount++;
     if (gen > 7) return;
     for (var j = 0; j < nodes.length; j++) {
       if (j === i) continue;
@@ -52,6 +54,7 @@
   function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
 
   function step() {
+    if (countEl && shown !== firedCount) { shown = firedCount; countEl.textContent = firedCount.toLocaleString(); }
     ctx.clearRect(0, 0, W, H);
     var i, j, n, m, dx, dy, d;
     for (i = 0; i < nodes.length; i++) {
